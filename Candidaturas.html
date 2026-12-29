@@ -110,7 +110,7 @@ header.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);-we
 .toast{bottom:calc(20px + env(safe-area-inset-bottom));max-width:calc(100vw - 32px)}
 footer{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
 /* desktop: rótulos de grupo discretos */
-@media (min-width:721px){ .flabel{display:none} .fgroup+.fgroup{padding-left:16px;border-left:1px solid var(--bd)} }
+@media (min-width:721px){ .filters{flex-wrap:nowrap;gap:12px;overflow-x:auto;scrollbar-width:none} .filters::-webkit-scrollbar{display:none} .flabel{display:none} .fgroup{flex:0 0 auto} .chips{flex-wrap:nowrap} .chip{padding:0 11px} .fgroup+.fgroup{padding-left:12px;border-left:1px solid var(--bd)} }
 /* celular e tablet estreito */
 @media (max-width:720px){
   html{scroll-padding-top:116px}
