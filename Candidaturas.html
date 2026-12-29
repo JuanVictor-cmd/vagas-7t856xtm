@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Vagas">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#fafafa">
+<meta name="robots" content="noindex,nofollow">
+<meta name="format-detection" content="telephone=no">
+<title>Candidaturas</title>
+<style>
+:root{--bg:#fafafa;--fg:#1d1d1f;--mut:#5f6368;--acc:#0b57d0;--accbg:#e8f0fe;--card:#fff;--bd:#e3e3e6;--ok:#137333;--okbg:#e6f4ea;--warn:#8a5a00;--warnbg:#fef7e0}
+*{box-sizing:border-box}
+html{scroll-padding-top:150px}
+body{margin:0;font:15px/1.55 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased}
+a{color:var(--acc)}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:10;background:rgba(250,250,250,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--bd)}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0 8px}
+h1{font-size:19px;margin:0;letter-spacing:-.2px}
+.prog{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut);white-space:nowrap}
+.bar{width:120px;height:8px;background:var(--bd);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.tools{display:flex;flex-wrap:wrap;gap:8px;padding:0 0 10px;align-items:center}
+.search{flex:1 1 220px;position:relative}
+.search input{width:100%;padding:9px 12px 9px 34px;border:1px solid var(--bd);border-radius:10px;font:inherit;background:#fff}
+.search input:focus{outline:2px solid var(--accbg);border-color:var(--acc)}
+.search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);opacity:.5}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--bd);background:#fff;color:var(--fg);border-radius:99px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accbg);border-color:var(--acc);color:var(--acc);font-weight:600}
+.chip:focus-visible,.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.sep{width:1px;height:22px;background:var(--bd);margin:0 2px}
+main{padding:20px 0 60px}
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 16px}
+.panel h2{font-size:14px;margin:0 0 6px;text-transform:uppercase;letter-spacing:.4px;color:var(--mut)}
+.panel ul{margin:0;padding-left:18px}.panel li{margin:3px 0}
+.panel p{margin:0}
+.group{font-size:13px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.5px;margin:22px 0 10px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:0 0 12px;transition:box-shadow .15s,opacity .2s}
+.card:hover{box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.card.done{opacity:.62}
+.ctop{display:flex;gap:12px;align-items:flex-start}
+.num{flex:0 0 auto;background:var(--acc);color:#fff;border-radius:10px;min-width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+.card.done .num{background:var(--ok)}
+.ctitle{flex:1;min-width:0}
+.ctitle h3{margin:0;font-size:16px;line-height:1.35}
+.emp{color:var(--mut);font-size:14px;margin-top:2px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.tag{font-size:12px;padding:3px 9px;border-radius:99px;background:#f1f3f4;color:#3c4043}
+.tag.area{background:var(--accbg);color:var(--acc);font-weight:600}
+.tag.money{background:var(--okbg);color:var(--ok);font-weight:600}
+.tag.warn{background:var(--warnbg);color:var(--warn);font-weight:600}
+.mao{font-size:13.5px;color:var(--mut);margin:10px 0 0}
+.mao b{color:var(--fg);font-weight:600}
+.check{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut);cursor:pointer;user-select:none;white-space:nowrap}
+.check input{width:18px;height:18px;accent-color:var(--ok);cursor:pointer}
+details{margin-top:12px;border-top:1px solid var(--bd);padding-top:10px}
+summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--acc);list-style:none;display:flex;align-items:center;gap:6px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸";transition:transform .15s;display:inline-block}
+details[open] summary::before{transform:rotate(90deg)}
+.carta{white-space:pre-wrap;background:#f8f9fa;border:1px solid var(--bd);border-radius:10px;padding:12px 14px;margin:10px 0 0;font-size:14.5px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{display:inline-flex;align-items:center;gap:6px;border-radius:10px;padding:8px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;border:1px solid var(--acc)}
+.btn.primary{background:var(--acc);color:#fff}
+.btn.ghost{background:#fff;color:var(--acc)}
+.btn.copied{background:var(--ok);border-color:var(--ok);color:#fff}
+.empty{text-align:center;color:var(--mut);padding:40px 0;display:none}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(80px);background:#202124;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;transition:transform .25s;z-index:20}
+.toast.show{transform:translateX(-50%) translateY(0)}
+footer{color:var(--mut);font-size:12.5px;text-align:center;padding:10px 0 30px}
+@media (max-width:640px){
+  .intro{grid-template-columns:1fr}
+  .bar{width:70px}
+  h1{font-size:17px}
+  .sep{display:none}
+  .chips{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px;width:100%}
+  .chip{white-space:nowrap}
+  .ctop{flex-wrap:wrap}
+  .check{order:3;width:100%;margin-left:46px}
+  .btn{flex:1;justify-content:center}
+  html{scroll-padding-top:200px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="hrow">
+      <h1>Minhas candidaturas</h1>
+      <div class="prog" aria-live="polite"><span id="progtxt">0 de 22</span><div class="bar"><i id="progbar"></i></div></div>
+    </div>
+    <div class="tools">
+      <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Buscar empresa, bairro ou palavra" aria-label="Buscar vagas"></label>
+      <div class="chips" id="areas" role="group" aria-label="Filtrar por área"></div>
+      <span class="sep"></span>
+      <div class="chips" id="modelos" role="group" aria-label="Filtrar por modelo"></div>
+      <span class="sep"></span>
+      <div class="chips" role="group" aria-label="Filtrar por status"><button class="chip" id="pend" aria-pressed="false">Só pendentes</button></div>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <div class="panel"><h2>Como usar</h2><p>Use o currículo original em todas as vagas. Abra a vaga, copie a carta, assine com seu nome e marque <b>Já me candidatei</b> quando terminar. As marcações ficam salvas neste navegador.</p></div>
+    <div class="panel"><h2>Ter em mãos</h2><ul><li>Currículo original em PDF</li><li>Declaração de matrícula com o período</li><li>Horários livres da faculdade</li><li>Um e-mail para criar as contas nos sites</li></ul></div>
+  </div>
+  <div id="list"></div>
+  <p class="empty" id="empty">Nenhuma vaga com esses filtros.</p>
+</main>
+<footer class="wrap">Levantamento de 29/12/2026. Nada foi enviado: cada candidatura é feita por ela.</footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const VAGAS = [{"n": 1, "titulo": "Estágio na Coordenadoria de Compras", "empresa": "NAV Brasil", "local": "Centro", "modelos": ["Presencial"], "area": "Compras", "bolsa": "R$ 1.334", "dia": 1, "confirmar": false, "link": "https://br.indeed.com/viewjob?jk=a8ce62243c7ee91c", "mao": "Comprovante de período (pede a partir do 4º)", "carta": "Olá,\n\nTenho interesse no estágio na Coordenadoria de Compras da NAV Brasil porque é exatamente a rotina que quero seguir: acompanhar pedidos, requisições e processos de aquisição. Sou estudante de Administração na Estácio, com formatura prevista para julho/2029. Fui Estagiária de Compras no Grupo ALOP+ Logistics durante 2026, acompanhando processos de compras, conferindo boletos e lançando notas fiscais no ERP. Tenho Excel avançado (PROCV, SOMASE, tabelas dinâmicas) e inglês avançado com certificação Cambridge. Fico à disposição para uma conversa."}, {"n": 2, "titulo": "Estágio em Administração/Logística – Compras", "empresa": "Distribuidora de tecnologia", "local": "Recreio", "modelos": ["Presencial"], "area": "Compras", "bolsa": "R$ 1.500", "dia": 1, "confirmar": false, "link": "https://riovagas.com.br/riovagas/estagio-em-compras-produtos-de-tecnologia-r-1-50000-recreio-dos-bandeirantes/", "mao": "Horário livre das 8h às 14h30", "carta": "Olá,\n\nTenho interesse no estágio em Compras da distribuidora porque já trabalhei com conferência de notas fiscais e lançamentos em ERP, que são parte central da vaga. Sou estudante de Administração na Estácio, com formatura prevista para julho/2029. Fui Estagiária de Compras no Grupo ALOP+ Logistics durante 2026, acompanhando processos de compras, conferindo boletos e lançando notas fiscais no ERP. Tenho Excel avançado (PROCV, SOMASE, tabelas dinâmicas) e inglês avançado com certificação Cambridge. Fico à disposição para uma conversa."}, {"n": 3, "titulo": "Estágio em Compras/Suprimentos", "empresa": "CIEE Rio", "local": "Centro", "modelos": ["Presencial"], "area": "Compras", "bolsa": "R$ 1.006", "dia": 1, "confirmar": false, "link": "https://vagas.taqe.com.br/ciee-rj/ciee-rio-estagio-compras-suprimentos", "mao": "Cadastro no CIEE/TAQE; turno da faculdade (preferem noite ou EAD)", "carta": "Olá,\n\nTenho interesse no estágio em Compras e Suprimentos porque quero continuar na área em que já atuei, apoiando cotações, cadastro de fornecedores e acompanhamento de pedidos. Sou estudante de Administração na Estácio, com formatura prevista para julho/2029. Fui Estagiária de Compras no Grupo ALOP+ Logistics durante 2026, acompanhando processos de compras, conferindo boletos e lançando notas fiscais no ERP. Tenho Excel avançado (PROCV, SOMASE, tabelas dinâmicas) e inglês avançado com certificação Cambridge. Fico à disposição para uma conversa."}, {"n": 4, "titulo": "Estagiário Financeiro (Tesouraria e Contas a Receber)", "empresa": "Osklen", "local": "Rio Comprido", "modelos": ["Híbrido"], "area": "Financeiro", "bolsa": "Não informada", "dia": 1, "confirmar": false, "link": "https://br.indeed.com/viewjob?jk=17f35260f90fe669", "mao": "Confirmar formatura em 2029 (pedem a partir de 2028.2)", "carta": "Olá,\n\nTenho interesse no estágio Financeiro da Osklen, em Tesouraria e Contas a Receber, porque quero aprofundar minha experiência com controles financeiros e conciliações. Sou estudante de Administração na Estácio, com formatura prevista para julho/2029. Durante 2026 fui estagiária no Grupo ALOP+ Logistics, onde analisava e conferia boletos para pagamento, lançava notas fiscais no ERP e atualizava os controles internos. Tenho Excel avançado (PROCV, SOMASE, tabelas dinâmicas) e inglês avançado com certificação Cambridge. Fico à disposição para uma conversa."}, {"n": 7, "titulo": "Estágio Administrativo (controladoria)", "empresa": "Hotel Emiliano", "local": "Rio de Janeiro", "modelos": ["Presencial"], "area": "Financeiro", "bolsa": "R$ 1.050 a 1.200", "dia": 1, "confirmar": false, "link": "https://www.infojobs.com.br/vaga-de-estagio-administrativo-em-rio-janeiro__12317911.aspx", "mao": "Conta no InfoJobs; disponibilidade de manhã", "carta": "Olá,\n\nTenho interesse no estágio Administrativo do Hotel Emiliano porque já trabalhei com pagamentos, documentos fiscais e apoio a compras, que fazem parte da rotina da controladoria. Sou estudante de Administração na Estácio, com formatura prevista para julho/2029. Durante 2026 fui estagiária no Grupo ALOP+ Logistics, onde analisava e conferia boletos para pagamento, lançava notas fiscais no ERP e atualizava os controles internos. Tenho Excel avançado (PROCV, SOMASE, tabelas dinâmicas) e inglês avançado com certificação Cambridge. Fico à disposição para uma conversa."}, {"n": 8, "titulo": "Estágio Administrativo Financeiro (agência marítima)", "empresa": "Wilson Sons", "local": "Rio de Janeiro", "modelos": ["Híbrido"], "area": "Financeiro", "bolsa": "Não informada", "dia": 1, "confirmar": false, "link": "https://br.indeed.com/viewjob?jk=a1bb8548cc8459aa", "mao": "Cadastro no site de carreiras da Wilson Sons", "carta": "Olá,\n\nTenho interesse no estágio Administrativo Financeiro da Wilson Sons porque quero crescer em rotinas financeiras e relatórios dentro de uma empresa de logística, setor em que já atuei. Sou estudante de Administração na Estácio, com formatura prevista para julho/2029. Durante 2026 fui estagiária no Grupo ALOP+ Logistics, onde analisava e conferia boletos para pagamento, lançava notas fiscais no ERP e atualizava os controles internos. Tenho Excel avançado (PROCV, SOMASE, tabelas dinâmicas) e inglês avançado com certificação Cambridge. Fico à disposição para uma conversa."}, {"n": 9, "titulo": "Financial Intern", "empresa": "DMS Logistics", "local": "Rio de Janeiro", "modelos": ["Híbrido"], "area": "Financeiro", "bolsa": "Não informada", "dia": 1, "confirmar": false, "link": "https://br.indeed.com/viewjob?jk=ef25b1ff1b5123c1", "mao": "Confirmar formatura em 2029 (pedem a partir de 2028.2); preparar-se para falar em inglês", "carta": "Olá,\n\nTenho interesse no Financial Intern da DMS Logistics porque já trabalhei em uma empresa de logística conferindo boletos e acompanhando pagamentos, e meu inglês avançado ajuda num ambiente de comércio exterior. Sou estudante de Administração na Estácio, com formatura prevista para julho/2029. Durante 2026 fui estagiária no Grupo ALOP+ Logistics, onde analisava e conferia boletos para pagamento, lançava notas fiscais no ERP e atualizava os controles internos. Tenho Excel avançado (PROCV, SOMASE, tabelas dinâmicas) e inglês avançado com certificação Cambridge. Fico à disposição para uma conversa."}, {"n": 10, "titulo": "Estágio em Economia, Administração e Contabilidade", "empresa": "Super Estágios", "local": "Centro", "modelos": ["Presencial"], "area": "Financeiro", "bolsa": "R$ 2.621", "dia": 1, "confirmar": false, "link": "https://br.indeed.com/viewjob?jk=375fd092ad8f0375", "mao": "Revisar Power Query e tabelas dinâmicas antes da entrevista", "carta": "Olá,\n\nTenho interesse no estágio de orçamento e relatórios porque gosto de trabalhar com planilhas e controles, e quero desenvolver a parte de análise financeira. Sou estudante de Administração na Estácio, com formatura prevista para julho/2029. Durante 2026 fui estagiária no Grupo ALOP+ Logistics, onde analisava e conferia boletos para pagamento, lançava notas fiscais no ERP e atualizava os controles internos. Tenho Excel avançado (PROCV, SOMASE, tabelas dinâmicas) e inglês avançado com certificação Cambridge. Fico à disposição para uma conversa."}, {"n": 6, "titulo": "Estagiário Financeiro", "empresa": "4Snacks", "local": "Rio de Janeiro", "modelos": ["Híbrido"], "area": "Financeiro", "bolsa": "R$ 1.500", "dia": 2, "confirmar": false, "link": "https://www.infojobs.com.br/vaga-de-estagiario-financeiro-em-rio-janeiro__12228235.aspx", "mao": "Conta no InfoJobs; disponibilidade à tarde", "carta": "Olá,\n\nTenho interesse no estágio Financeiro da 4Snacks porque a rotina de boletos, conferência de notas fiscais e uso de ERP é a mesma que eu fazia no meu último estágio. Sou estudante de Administração na Estácio, com formatura prevista para julho/2029. Durante 2026 fui estagiária no Grupo ALOP+ Logistics, onde analisava e conferia boletos para pagamento, lançava notas fiscais no ERP e atualizava os controles internos. Tenho Excel avançado (PROCV, SOMASE, tabelas dinâmicas) e inglês avançado com certificação Cambridge. Fico à disposição para uma conversa."}, {"n": 11, "titulo": "Estágio Financeiro", "empresa": "Incentive.me", "local": "Rio de Janeiro", "modelos": ["Híbrido", "Remoto"], "area": "Financeiro", "bolsa": "Não informada", "dia": 2, "confirmar": false, "link": "https://br.indeed.com/viewjob?jk=3972bcb9e779e6be", "mao": "Disponibilidade das 9h às 16h", "carta": "Olá,\n\nTenho interesse no estágio Financeiro da Incentive.me porque a vaga reúne contas a pagar, contas a receber e conciliação, que são as rotinas que quero aprofundar. Sou estudante de Administração na Estácio, com formatura prevista para julho/2029. Durante 2026 fui estagiária no Grupo ALOP+ Logistics, onde analisava e conferia boletos para pagamento, lançava notas fiscais no ERP e atualizava os controles internos. Tenho Excel avançado (PROCV, SOMASE, tabelas dinâmicas) e inglês avançado com certificação Cambridge. Fico à disposição para uma conversa."}, {"n": 12, "titulo": "Estágio Financeiro", "empresa": "2F Serviços Contábeis", "local": "Zona Norte", "modelos": ["Presencial"], "area": "Financeiro", "bolsa": "R$ 1.400", "dia": 2, "confirmar": false, "link": "https://br.indeed.com/viewjob?jk=be00f34b293ce06b", "mao": "Comprovante de período (pede a partir do 4º)", "carta": "Olá,\n\nTenho interesse no estágio Financeiro da 2F porque já trabalhei com notas fiscais e acompanhamento de pagamentos, e quero ampliar para conciliação e faturamento. Sou estudante de Administração na Estácio, com formatura prevista para julho/2029. Durante 2026 fui estagiária no Grupo ALOP+ Logistics, onde analisava e conferia boletos para pagamento, lançava notas fiscais no ERP e atualizava os controles internos. Tenho Excel avançado (PROCV, SOMASE, tabelas dinâmicas) e inglês avançado com certificação Cambridge. Fico à disposição para uma conversa."}, {"n": 13, "titulo": "Estágio Financeiro", "empresa": "Laghetto Stilo Barra", "local": "Barra da Tijuca", "modelos": ["Presencial"], "area": "Financeiro", "bolsa": "R$ 1.300", "dia": 2, "confirmar": false, "link": "https://br.indeed.com/viewjob?jk=2cdfabeb2923a86c", "mao": "Comprovante de período (pede a partir do 4º); horário das 9h às 15h", "carta": "Olá,\n\nTenho interesse no estágio Financeiro do Laghetto Stilo Barra porque quero seguir em contas a pagar e a receber, rotina próxima do que eu fazia com boletos e notas fiscais. Sou estudante de Administração na Estácio, com formatura prevista para julho/2029. Durante 2026 fui estagiária no Grupo ALOP+ Logistics, onde analisava e conferia boletos para pagamento, lançava notas fiscais no ERP e atualizava os controles internos. Tenho Excel avançado (PROCV, SOMASE, tabelas dinâmicas) e inglês avançado com certificação Cambridge. Fico à disposição para uma conversa."}, {"n": 16, "titulo": "Programa de Estágio 2026-2027", "empresa": "Leite de Rosas", "local": "Rio de Janeiro", "modelos": ["Híbrido"], "area": "Programa 2027", "bolsa": "R$ 1.500", "dia": 2, "confirmar": false, "link": "https://br.indeed.com/viewjob?jk=4980acbc00e71ba5", "mao": "Cadastro no site da empresa; escolher a área Financeiro ou Supply Chain", "carta": "Olá,\n\nTenho interesse no Programa de Estágio da Leite de Rosas, nas áreas de Financeiro ou Supply Chain, porque são as rotinas em que já tenho experiência e onde quero crescer. Sou estudante de Administração na Estácio, com formatura prevista para julho/2029. Durante 2026 fui estagiária no Grupo ALOP+ Logistics, onde analisava e conferia boletos para pagamento, lançava notas fiscais no ERP e atualizava os controles internos. Tenho Excel avançado (PROCV, SOMASE, tabelas dinâmicas) e inglês avançado com certificação Cambridge. Fico à disposição para uma conversa."}, {"n": 17, "titulo": "Programa de Estágio 2027", "empresa": "Eneva", "local": "Botafogo", "modelos": ["Presencial"], "area": "Programa 2027", "bolsa": "Não informada", "dia": 2, "confirmar": false, "link": "https://eneva.compleo.com.br/Visualizar/222677", "mao": "Cadastro no site do programa; confirmar formatura em 2029 (pedem a partir de 2028.2)", "carta": "Olá,\n\nTenho interesse no Programa de Estágio da Eneva porque quero me desenvolver em uma empresa grande, de preferência nas áreas financeira ou de suprimentos, em que já tenho experiência. Sou estudante de Administração na Estácio, com formatura prevista para julho/2029. Durante 2026 fui estagiária no Grupo ALOP+ Logistics, onde analisava e conferia boletos para pagamento, lançava notas fiscais no ERP e atualizava os controles internos. Tenho Excel avançado (PROCV, SOMASE, tabelas dinâmicas) e inglês avançado com certificação Cambridge. Fico à disposição para uma conversa."}, {"n": 5, "titulo": "Estagiário de Compras", "empresa": "Portefrio Distribuidora", "local": "Barra da Tijuca", "modelos": ["Presencial"], "area": "Compras", "bolsa": "R$ 1.500", "dia": 3, "confirmar": true, "link": "https://www.infojobs.com.br/vaga-de-estagiario-compras-em-rio-janeiro__12142157.aspx", "mao": "Conta no InfoJobs; horário das 11h às 18h. Publicada em out/2026, confirmar se ainda está aberta", "carta": "Olá,\n\nTenho interesse no estágio de Compras da Portefrio porque já acompanhei processos de compras e conferi notas fiscais, atividades que a vaga descreve. Sou estudante de Administração na Estácio, com formatura prevista para julho/2029. Fui Estagiária de Compras no Grupo ALOP+ Logistics durante 2026, acompanhando processos de compras, conferindo boletos e lançando notas fiscais no ERP. Tenho Excel avançado (PROCV, SOMASE, tabelas dinâmicas) e inglês avançado com certificação Cambridge. Fico à disposição para uma conversa."}, {"n": 14, "titulo": "Estágio em Administração ou Ciências Contábeis", "empresa": "Importadora", "local": "Freguesia", "modelos": ["Presencial"], "area": "Financeiro", "bolsa": "R$ 1.621", "dia": 3, "confirmar": true, "link": "https://riovagas.com.br/riovagas/estagio-em-administracao-ou-ciencias-contabeis-importacao-e-comercio-r-1-62100-freguesia/", "mao": "Publicada em nov/2026, confirmar se ainda está aberta", "carta": "Olá,\n\nTenho interesse nesta vaga porque ela junta financeiro e compras, as duas áreas em que já atuei: contas a pagar, notas fiscais e acompanhamento de compras. Sou estudante de Administração na Estácio, com formatura prevista para julho/2029. Durante 2026 fui estagiária no Grupo ALOP+ Logistics, onde analisava e conferia boletos para pagamento, lançava notas fiscais no ERP e atualizava os controles internos. Tenho Excel avançado (PROCV, SOMASE, tabelas dinâmicas) e inglês avançado com certificação Cambridge. Fico à disposição para uma conversa."}, {"n": 15, "titulo": "Estágio em Administração/Contábeis/Gestão Financeira", "empresa": "Distribuidora alimentícia", "local": "Barra da Tijuca", "modelos": ["Presencial"], "area": "Financeiro", "bolsa": "R$ 1.000", "dia": 3, "confirmar": true, "link": "https://riovagas.com.br/riovagas/estagio-em-administracao-ciencias-contabeis-gestao-financei-distribuidora-alimenticia-r-1-00000-barra-da-tijuca-2-vagas/", "mao": "Publicada em nov/2026, confirmar se ainda está aberta", "carta": "Olá,\n\nTenho interesse no estágio da distribuidora porque já trabalhei com documentos financeiros e controles em uma empresa de logística, e quero seguir em contas a pagar e a receber. Sou estudante de Administração na Estácio, com formatura prevista para julho/2029. Durante 2026 fui estagiária no Grupo ALOP+ Logistics, onde analisava e conferia boletos para pagamento, lançava notas fiscais no ERP e atualizava os controles internos. Tenho Excel avançado (PROCV, SOMASE, tabelas dinâmicas) e inglês avançado com certificação Cambridge. Fico à disposição para uma conversa."}, {"n": 18, "titulo": "Estágio Adm/Contábeis/Eng. Produção", "empresa": "Fundação de apoio à pesquisa", "local": "Urca", "modelos": ["Presencial"], "area": "Administrativo", "bolsa": "R$ 1.621", "dia": 3, "confirmar": false, "link": "https://riovagas.com.br/riovagas/estagio-em-administracao-ciencias-contabeis-engproducao-fundacao-de-apoio-r-1-62100-urca-2-vagas/", "mao": "Comprovante de período (pede a partir do 4º)", "carta": "Olá,\n\nTenho interesse no estágio da fundação porque gosto de rotinas de controle, planilhas e prestação de contas, e quero aplicar a organização que desenvolvi no meu último estágio. Sou estudante de Administração na Estácio, com formatura prevista para julho/2029. Durante 2026 fui estagiária no Grupo ALOP+ Logistics, onde analisava e conferia boletos para pagamento, lançava notas fiscais no ERP e atualizava os controles internos. Tenho Excel avançado (PROCV, SOMASE, tabelas dinâmicas) e inglês avançado com certificação Cambridge. Fico à disposição para uma conversa."}, {"n": 19, "titulo": "Estágio Adm/Contábeis (home office)", "empresa": "Escritório de gestão e contabilidade", "local": "Home office", "modelos": ["Remoto"], "area": "Financeiro", "bolsa": "R$ 800", "dia": 3, "confirmar": false, "link": "https://riovagas.com.br/riovagas/estagio-em-administracao-ciencias-contabeis-gestao-financei-contabilidade-r-80000-home-office/", "mao": "Computador e internet em casa; horário das 11h às 17h", "carta": "Olá,\n\nTenho interesse neste estágio porque a rotina de contas a pagar, contas a receber e notas fiscais é a mesma que eu fazia no meu último estágio. Sou estudante de Administração na Estácio, com formatura prevista para julho/2029. Durante 2026 fui estagiária no Grupo ALOP+ Logistics, onde analisava e conferia boletos para pagamento, lançava notas fiscais no ERP e atualizava os controles internos. Tenho Excel avançado (PROCV, SOMASE, tabelas dinâmicas) e inglês avançado com certificação Cambridge. Fico à disposição para uma conversa."}, {"n": 20, "titulo": "Estágio em Administração", "empresa": "Empresa de climatização", "local": "Bonsucesso", "modelos": ["Presencial"], "area": "Administrativo", "bolsa": "R$ 950", "dia": 3, "confirmar": false, "link": "https://riovagas.com.br/riovagas/estagio-em-administracao-refrigeracao-especializada-r-95000-bonsucesso/", "mao": "Horário das 9h às 16h", "carta": "Olá,\n\nTenho interesse no estágio em Administração porque gosto de organizar documentos, controles e planilhas, e quero apoiar os processos internos da empresa. Sou estudante de Administração na Estácio, com formatura prevista para julho/2029. Durante 2026 fui estagiária no Grupo ALOP+ Logistics, onde analisava e conferia boletos para pagamento, lançava notas fiscais no ERP e atualizava os controles internos. Tenho Excel avançado (PROCV, SOMASE, tabelas dinâmicas) e inglês avançado com certificação Cambridge. Fico à disposição para uma conversa."}, {"n": 21, "titulo": "Estágio em Contábeis ou Administração", "empresa": "Escritório de contabilidade", "local": "Centro", "modelos": ["Presencial"], "area": "Administrativo", "bolsa": "R$ 1.000", "dia": 3, "confirmar": false, "link": "https://riovagas.com.br/riovagas/estagio-em-ciencias-contabeis-e-ou-administracao-escritorio-de-contabilidade-r-1-00000-centro/", "mao": "Comprovante de período (preferem a partir do 3º ou 4º)", "carta": "Olá,\n\nTenho interesse neste estágio porque quero conhecer a área societária e já tenho prática com documentação e controles administrativos. Sou estudante de Administração na Estácio, com formatura prevista para julho/2029. Durante 2026 fui estagiária no Grupo ALOP+ Logistics, onde analisava e conferia boletos para pagamento, lançava notas fiscais no ERP e atualizava os controles internos. Tenho Excel avançado (PROCV, SOMASE, tabelas dinâmicas) e inglês avançado com certificação Cambridge. Fico à disposição para uma conversa."}, {"n": 22, "titulo": "Estágio em Administração", "empresa": "Administradora de condomínios", "local": "Jacarepaguá", "modelos": ["Presencial"], "area": "Administrativo", "bolsa": "R$ 1.720", "dia": 3, "confirmar": false, "link": "https://riovagas.com.br/riovagas/estagio-em-administracao-administracao-de-condominios-r-1-72000-jacarepagua/", "mao": "Disponibilidade aos sábados, das 9h às 14h", "carta": "Olá,\n\nTenho interesse no estágio da administradora porque gosto de rotinas administrativas, cadastros e planilhas, e tenho boa comunicação para atender as pessoas. Sou estudante de Administração na Estácio, com formatura prevista para julho/2029. Durante 2026 fui estagiária no Grupo ALOP+ Logistics, onde analisava e conferia boletos para pagamento, lançava notas fiscais no ERP e atualizava os controles internos. Tenho Excel avançado (PROCV, SOMASE, tabelas dinâmicas) e inglês avançado com certificação Cambridge. Fico à disposição para uma conversa."}];
+const KEY = 'candidaturas-v1';
+const DIAS = {1:'Primeiro dia: as mais fortes e mais recentes',2:'Segundo dia: financeiro e programas 2027',3:'Terceiro dia: anúncios mais antigos e vagas gerais'};
+const state = {q:'', area:'Todas', modelo:'Todos', pend:false, done:load()};
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
+function save(){try{localStorage.setItem(KEY, JSON.stringify(state.done))}catch(e){}}
+function norm(s){return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function matches(v, s){
+  if (s.area!=='Todas' && v.area!==s.area) return false;
+  if (s.modelo!=='Todos' && !v.modelos.includes(s.modelo)) return false;
+  if (s.pend && s.done[v.n]) return false;
+  if (s.q){const hay=norm([v.titulo,v.empresa,v.local,v.area,v.modelos.join(' '),v.bolsa,v.mao].join(' '));
+    if (!norm(s.q).split(/\s+/).filter(Boolean).every(w=>hay.includes(w))) return false;}
+  return true;
+}
+function chips(el, values, key){
+  el.innerHTML = values.map(x=>`<button class="chip" data-v="${esc(x)}" aria-pressed="${state[key]===x}">${esc(x)}</button>`).join('');
+  el.onclick = e=>{const b=e.target.closest('.chip'); if(!b) return; state[key]=b.dataset.v;
+    el.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed', c===b)); render();};
+}
+function card(v){
+  const done=!!state.done[v.n];
+  const tags=[`<span class="tag area">${esc(v.area)}</span>`,`<span class="tag">${esc(v.local)}</span>`]
+    .concat(v.modelos.map(m=>`<span class="tag">${esc(m)}</span>`))
+    .concat([`<span class="tag ${v.bolsa.startsWith('R$')?'money':''}">${esc(v.bolsa.startsWith('R$')?v.bolsa:'Bolsa não informada')}</span>`])
+    .concat(v.confirmar?[`<span class="tag warn">Confirmar se ainda está aberta</span>`]:[]);
+  return `<article class="card${done?' done':''}" id="v${v.n}">
+  <div class="ctop"><span class="num">${v.n}</span>
+    <div class="ctitle"><h3>${esc(v.titulo)}</h3><div class="emp">${esc(v.empresa)}</div></div>
+    <label class="check"><input type="checkbox" data-n="${v.n}" ${done?'checked':''}> Já me candidatei</label></div>
+  <div class="tags">${tags.join('')}</div>
+  <p class="mao"><b>Ter em mãos:</b> ${esc(v.mao)}</p>
+  <div class="actions"><a class="btn primary" href="${esc(v.link)}" target="_blank" rel="noopener">Abrir vaga ↗</a>
+    <button class="btn ghost" data-copy="${v.n}">Copiar carta</button></div>
+  <details><summary>Ver carta de apresentação</summary><div class="carta" id="c${v.n}">${esc(v.carta)}</div></details>
+</article>`;
+}
+function render(){
+  const list=document.getElementById('list');
+  const vis=VAGAS.filter(v=>matches(v,state));
+  let html='', last=null;
+  for (const v of vis){ if (v.dia!==last){ html+=`<div class="group">${esc(DIAS[v.dia])}</div>`; last=v.dia; } html+=card(v); }
+  list.innerHTML=html;
+  document.getElementById('empty').style.display = vis.length?'none':'block';
+  progress();
+}
+function progress(){
+  const n=VAGAS.filter(v=>state.done[v.n]).length;
+  document.getElementById('progtxt').textContent = `${n} de ${VAGAS.length} candidaturas`;
+  document.getElementById('progbar').style.width = (100*n/VAGAS.length)+'%';
+}
+function toast(msg){const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('show'),1800);}
+async function copyText(txt){
+  try{ if(navigator.clipboard && window.isSecureContext){ await navigator.clipboard.writeText(txt); return true; } }catch(e){}
+  const ta=document.createElement('textarea'); ta.value=txt; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.select(); let ok=false; try{ok=document.execCommand('copy')}catch(e){} ta.remove(); return ok;
+}
+document.addEventListener('click', async e=>{
+  const b=e.target.closest('[data-copy]'); if(!b) return;
+  const v=VAGAS.find(x=>x.n==b.dataset.copy); const ok=await copyText(v.carta);
+  b.textContent = ok?'Copiado ✓':'Selecione e copie'; b.classList.toggle('copied', ok);
+  if(!ok){ const d=b.closest('.card').querySelector('details'); d.open=true; }
+  toast(ok?'Carta copiada':'Não deu para copiar automaticamente');
+  setTimeout(()=>{b.textContent='Copiar carta'; b.classList.remove('copied')},1800);
+});
+document.addEventListener('change', e=>{
+  const c=e.target.closest('input[type=checkbox][data-n]'); if(!c) return;
+  if(c.checked) state.done[c.dataset.n]=true; else delete state.done[c.dataset.n];
+  save(); c.closest('.card').classList.toggle('done', c.checked); progress();
+  if(state.pend && c.checked) setTimeout(render, 400);
+});
+document.getElementById('q').addEventListener('input', e=>{state.q=e.target.value; render();});
+document.getElementById('pend').addEventListener('click', e=>{state.pend=!state.pend; e.target.setAttribute('aria-pressed', state.pend); render();});
+chips(document.getElementById('areas'), ['Todas','Compras','Financeiro','Administrativo','Programa 2027'], 'area');
+chips(document.getElementById('modelos'), ['Todos','Presencial','Híbrido','Remoto'], 'modelo');
+render();
+</script>
+</body>
+</html>
