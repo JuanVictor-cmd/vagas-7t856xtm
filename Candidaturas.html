@@ -74,88 +74,102 @@ details[open] summary::before{transform:rotate(90deg)}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(80px);background:#202124;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;transition:transform .25s;z-index:20}
 .toast.show{transform:translateX(-50%) translateY(0)}
 footer{color:var(--mut);font-size:12.5px;text-align:center;padding:10px 0 30px}
-@media (max-width:640px){
-  .intro{grid-template-columns:1fr}
-  .bar{width:70px}
-  h1{font-size:17px}
-  .sep{display:none}
-  .chips{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px;width:100%}
-  .chip{white-space:nowrap}
-  .ctop{flex-wrap:wrap}
-  .check{order:3;width:100%;margin-left:46px}
-  .btn{flex:1;justify-content:center}
-  html{scroll-padding-top:200px}
-}
 
-/* ===== responsivo ===== */
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+
+/* ===== topo e responsivo (v2) ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:120px}
 body{overflow-x:hidden}
-img,svg{max-width:100%}
-.wrap{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
-.ctitle h3,.emp,.mao,.carta,.panel,.tag{overflow-wrap:anywhere;word-break:normal}
-.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.search input{font-size:16px;min-height:44px}
-.chip{min-height:40px}
+.wrap{max-width:960px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+header.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);-webkit-backdrop-filter:saturate(180%) blur(12px);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--bd);padding-top:env(safe-area-inset-top)}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0 8px}
+.hrow h1{font-size:18px;font-weight:700;letter-spacing:-.2px;margin:0;line-height:1.3;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.count{flex:0 0 auto;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+.srow{display:flex;gap:8px;padding-bottom:8px}
+.search{flex:1;position:relative;display:block}
+.search input{width:100%;height:44px;padding:0 12px 0 40px;border:1px solid var(--bd);border-radius:12px;font:inherit;font-size:16px;background:#f4f5f7;color:var(--fg);-webkit-appearance:none;appearance:none}
+.search input:focus{outline:none;background:#fff;border-color:var(--acc);box-shadow:0 0 0 3px var(--accbg)}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--mut);opacity:1}
+.fbtn{display:none;align-items:center;gap:6px;height:44px;padding:0 14px;border:1px solid var(--bd);border-radius:12px;background:#fff;color:var(--fg);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.badge{min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--acc);color:#fff;font-size:12px;display:inline-flex;align-items:center;justify-content:center}
+.badge[hidden]{display:none}
+.filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:0 0 10px}
+.fgroup{display:flex;align-items:center;gap:8px;min-width:0}
+.flabel{font-size:12px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{height:32px;padding:0 12px;border:1px solid var(--bd);border-radius:99px;background:#fff;color:var(--fg);font:inherit;font-size:13px;line-height:30px;white-space:nowrap;cursor:pointer}
+.chip:hover{border-color:#c4c7cc}
+.chip[aria-pressed="true"]{background:var(--accbg);border-color:var(--acc);color:var(--acc);font-weight:600}
+.sheet-head,.sheet-done{display:none}
+.link{background:none;border:0;color:var(--acc);font:inherit;font-weight:600;cursor:pointer;padding:8px}
+.pbar{height:3px;background:transparent}
+.pbar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.32);z-index:40}
+.scrim[hidden]{display:none}
+.ctitle h3,.emp,.mao,.carta,.panel,.tag{overflow-wrap:anywhere}
 .btn{min-height:44px;justify-content:center}
-.check{min-height:44px}
-summary{min-height:44px}
 .toast{bottom:calc(20px + env(safe-area-inset-bottom));max-width:calc(100vw - 32px)}
 footer{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
-@media (max-width:640px){
+/* desktop: rótulos de grupo discretos */
+@media (min-width:721px){ .flabel{display:none} .fgroup+.fgroup{padding-left:16px;border-left:1px solid var(--bd)} }
+/* celular e tablet estreito */
+@media (max-width:720px){
+  html{scroll-padding-top:116px}
   body{font-size:16px}
-  html{scroll-padding-top:170px}
-  .hrow{padding:10px 0 8px;gap:8px}
-  h1{font-size:17px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .prog{font-size:12px;gap:6px}
-  .bar{width:56px}
-  .tools{flex-direction:column;align-items:stretch;gap:8px;padding-bottom:8px}
-  .search{flex:0 0 auto;width:100%}
-  .filters{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;
-           margin:0 calc(-1 * max(16px,env(safe-area-inset-right))) 0 calc(-1 * max(16px,env(safe-area-inset-left)));
-           padding:2px max(16px,env(safe-area-inset-right)) 4px max(16px,env(safe-area-inset-left));scroll-snap-type:x proximity}
-  .filters::-webkit-scrollbar{display:none}
-  .filters .chips{flex:0 0 auto;flex-wrap:nowrap;overflow:visible;width:auto;padding:0}
-  .chip{min-height:44px;padding:0 14px;font-size:14px;white-space:nowrap;scroll-snap-align:start}
-  .sep{display:block;flex:0 0 1px;height:24px}
-  main{padding:14px 0 40px}
+  .hrow{padding:10px 0 8px}
+  .hrow h1{font-size:17px}
+  .fbtn{display:inline-flex}
+  .filters{position:fixed;left:0;right:0;bottom:0;z-index:50;display:block;background:#fff;border-radius:16px 16px 0 0;
+    padding:8px max(20px,env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));
+    box-shadow:0 -8px 30px rgba(0,0,0,.15);transform:translateY(105%);transition:transform .25s ease;max-height:80vh;overflow-y:auto}
+  .filters::before{content:"";display:block;width:36px;height:4px;border-radius:99px;background:#d0d3d8;margin:0 auto 8px}
+  body.sheet-open .filters{transform:none}
+  body.sheet-open{overflow:hidden}
+  .sheet-head{display:flex;align-items:center;justify-content:space-between;padding:4px 0 8px;font-size:17px}
+  .fgroup{display:block;padding:12px 0;border-top:1px solid var(--bd)}
+  .flabel{display:block;margin-bottom:10px}
+  .chip{height:40px;line-height:38px;padding:0 16px;font-size:15px}
+  .chips{gap:8px}
+  .sheet-done{display:flex;width:100%;margin-top:12px;font-size:16px}
+  main{padding:16px 0 40px}
   .intro{grid-template-columns:1fr;gap:10px}
-  .card{padding:14px;border-radius:12px}
-  .ctop{flex-wrap:wrap;gap:10px}
-  .ctitle h3{font-size:16px}
-  .emp{font-size:14px}
-  .check{order:3;flex:1 0 100%;width:auto;margin-left:0;padding-left:44px;font-size:14px}
+  .card{padding:16px;border-radius:12px}
+  .ctop{flex-wrap:wrap;gap:12px}
+  .check{order:3;flex:1 0 100%;margin-left:0;padding-left:46px;min-height:40px;font-size:15px}
   .check input{width:22px;height:22px}
-  .tag{font-size:12.5px}
-  .mao{font-size:14px}
-  .actions{gap:8px}
+  .mao{font-size:14.5px}
   .btn{flex:1 1 140px;font-size:15px}
-  .carta{font-size:15px;padding:12px}
-  summary{font-size:15px}
+  .carta{font-size:15px}
+  summary{min-height:44px;font-size:15px}
 }
-@media (min-width:641px) and (max-width:900px){
-  .search{flex:1 1 100%}
-}
-@media (hover:none){.card:hover{box-shadow:none}}
+@media (hover:none){.card:hover{box-shadow:none}.chip:hover{border-color:var(--bd)}}
+@media (prefers-reduced-motion:reduce){.filters,.pbar i{transition:none}}
 </style>
 </head>
 <body>
-<header>
+<header class="top">
   <div class="wrap">
     <div class="hrow">
       <h1>Minhas candidaturas</h1>
-      <div class="prog" aria-live="polite"><span id="progtxt">0 de 22</span><div class="bar"><i id="progbar"></i></div></div>
+      <span class="count" id="progtxt" aria-live="polite">0 de 22</span>
     </div>
-    <div class="tools">
-      <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="q" type="search" placeholder="Buscar empresa, bairro ou palavra" aria-label="Buscar vagas"></label>
-      <div class="filters"><div class="chips" id="areas" role="group" aria-label="Filtrar por área"></div>
-      <span class="sep"></span>
-      <div class="chips" id="modelos" role="group" aria-label="Filtrar por modelo"></div>
-      <span class="sep"></span>
-      <div class="chips" role="group" aria-label="Filtrar por status"><button class="chip" id="pend" aria-pressed="false">Só pendentes</button></div>
-    </div></div>
+    <div class="srow">
+      <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Buscar empresa, bairro ou palavra" aria-label="Buscar vagas" autocomplete="off"></label>
+      <button class="fbtn" id="fbtn" type="button" aria-controls="filters" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+        Filtros<span class="badge" id="fbadge" hidden>0</span></button>
+    </div>
+    <div class="filters" id="filters" role="dialog" aria-label="Filtros">
+      <div class="sheet-head"><strong>Filtros</strong><button type="button" class="link" id="fclear">Limpar</button></div>
+      <div class="fgroup"><span class="flabel">Área</span><div class="chips" id="areas" role="group" aria-label="Filtrar por área"></div></div>
+      <div class="fgroup"><span class="flabel">Modelo</span><div class="chips" id="modelos" role="group" aria-label="Filtrar por modelo"></div></div>
+      <div class="fgroup"><span class="flabel">Status</span><div class="chips" role="group" aria-label="Filtrar por status"><button class="chip" id="pend" type="button" aria-pressed="false">Só pendentes</button></div></div>
+      <button type="button" class="btn primary sheet-done" id="fdone">Ver vagas</button>
+    </div>
   </div>
+  <div class="pbar" aria-hidden="true"><i id="progbar"></i></div>
 </header>
+<div class="scrim" id="scrim" hidden></div>
 <main class="wrap">
   <div class="intro">
     <div class="panel"><h2>Como usar</h2><p>Use o currículo original em todas as vagas. Abra a vaga, copie a carta, assine com seu nome e marque <b>Já me candidatei</b> quando terminar. As marcações ficam salvas neste navegador.</p></div>
@@ -244,6 +258,28 @@ document.getElementById('pend').addEventListener('click', e=>{state.pend=!state.
 chips(document.getElementById('areas'), ['Todas','Compras','Financeiro','Administrativo','Programa 2027'], 'area');
 chips(document.getElementById('modelos'), ['Todos','Presencial','Híbrido','Remoto'], 'modelo');
 render();
+
+/* filtros: painel no celular + contador */
+(function(){
+  const body=document.body, btn=document.getElementById('fbtn'), scrim=document.getElementById('scrim'), badge=document.getElementById('fbadge');
+  function open(){body.classList.add('sheet-open');scrim.hidden=false;btn.setAttribute('aria-expanded','true');}
+  function close(){body.classList.remove('sheet-open');scrim.hidden=true;btn.setAttribute('aria-expanded','false');}
+  btn.addEventListener('click',open); scrim.addEventListener('click',close);
+  document.getElementById('fdone').addEventListener('click',close);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+  document.getElementById('fclear').addEventListener('click',()=>{
+    state.area='Todas';state.modelo='Todos';state.pend=false;
+    document.querySelectorAll('#areas .chip,#modelos .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.v==='Todas'||c.dataset.v==='Todos'));
+    document.getElementById('pend').setAttribute('aria-pressed','false'); render();});
+  const base=render;
+  render=function(){ base();
+    const n=(state.area!=='Todas')+(state.modelo!=='Todos')+(state.pend?1:0);
+    badge.textContent=n; badge.hidden=!n;
+    const vis=document.querySelectorAll('#list article').length;
+    document.getElementById('fdone').textContent= vis? `Ver ${vis} ${vis===1?'vaga':'vagas'}` : 'Nenhuma vaga';
+  };
+  render();
+})();
 </script>
 </body>
 </html>
