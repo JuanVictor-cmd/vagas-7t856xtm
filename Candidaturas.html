@@ -86,6 +86,56 @@ footer{color:var(--mut);font-size:12.5px;text-align:center;padding:10px 0 30px}
   .btn{flex:1;justify-content:center}
   html{scroll-padding-top:200px}
 }
+
+/* ===== responsivo ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:hidden}
+img,svg{max-width:100%}
+.wrap{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.ctitle h3,.emp,.mao,.carta,.panel,.tag{overflow-wrap:anywhere;word-break:normal}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.search input{font-size:16px;min-height:44px}
+.chip{min-height:40px}
+.btn{min-height:44px;justify-content:center}
+.check{min-height:44px}
+summary{min-height:44px}
+.toast{bottom:calc(20px + env(safe-area-inset-bottom));max-width:calc(100vw - 32px)}
+footer{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+@media (max-width:640px){
+  body{font-size:16px}
+  html{scroll-padding-top:170px}
+  .hrow{padding:10px 0 8px;gap:8px}
+  h1{font-size:17px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .prog{font-size:12px;gap:6px}
+  .bar{width:56px}
+  .tools{flex-direction:column;align-items:stretch;gap:8px;padding-bottom:8px}
+  .search{flex:0 0 auto;width:100%}
+  .filters{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+           margin:0 calc(-1 * max(16px,env(safe-area-inset-right))) 0 calc(-1 * max(16px,env(safe-area-inset-left)));
+           padding:2px max(16px,env(safe-area-inset-right)) 4px max(16px,env(safe-area-inset-left));scroll-snap-type:x proximity}
+  .filters::-webkit-scrollbar{display:none}
+  .filters .chips{flex:0 0 auto;flex-wrap:nowrap;overflow:visible;width:auto;padding:0}
+  .chip{min-height:44px;padding:0 14px;font-size:14px;white-space:nowrap;scroll-snap-align:start}
+  .sep{display:block;flex:0 0 1px;height:24px}
+  main{padding:14px 0 40px}
+  .intro{grid-template-columns:1fr;gap:10px}
+  .card{padding:14px;border-radius:12px}
+  .ctop{flex-wrap:wrap;gap:10px}
+  .ctitle h3{font-size:16px}
+  .emp{font-size:14px}
+  .check{order:3;flex:1 0 100%;width:auto;margin-left:0;padding-left:44px;font-size:14px}
+  .check input{width:22px;height:22px}
+  .tag{font-size:12.5px}
+  .mao{font-size:14px}
+  .actions{gap:8px}
+  .btn{flex:1 1 140px;font-size:15px}
+  .carta{font-size:15px;padding:12px}
+  summary{font-size:15px}
+}
+@media (min-width:641px) and (max-width:900px){
+  .search{flex:1 1 100%}
+}
+@media (hover:none){.card:hover{box-shadow:none}}
 </style>
 </head>
 <body>
@@ -98,12 +148,12 @@ footer{color:var(--mut);font-size:12.5px;text-align:center;padding:10px 0 30px}
     <div class="tools">
       <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input id="q" type="search" placeholder="Buscar empresa, bairro ou palavra" aria-label="Buscar vagas"></label>
-      <div class="chips" id="areas" role="group" aria-label="Filtrar por área"></div>
+      <div class="filters"><div class="chips" id="areas" role="group" aria-label="Filtrar por área"></div>
       <span class="sep"></span>
       <div class="chips" id="modelos" role="group" aria-label="Filtrar por modelo"></div>
       <span class="sep"></span>
       <div class="chips" role="group" aria-label="Filtrar por status"><button class="chip" id="pend" aria-pressed="false">Só pendentes</button></div>
-    </div>
+    </div></div>
   </div>
 </header>
 <main class="wrap">
