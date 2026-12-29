@@ -100,6 +100,7 @@ header.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);-we
 .chip:hover{border-color:#c4c7cc}
 .chip[aria-pressed="true"]{background:var(--accbg);border-color:var(--acc);color:var(--acc);font-weight:600}
 .sheet-head,.sheet-done{display:none}
+.xbtn{display:none}
 .link{background:none;border:0;color:var(--acc);font:inherit;font-weight:600;cursor:pointer;padding:8px}
 .pbar{height:3px;background:transparent}
 .pbar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
@@ -120,11 +121,14 @@ footer{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
   .fbtn{display:inline-flex}
   .filters{position:fixed;left:0;right:0;bottom:0;z-index:50;display:block;background:#fff;border-radius:16px 16px 0 0;
     padding:8px max(20px,env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));
-    box-shadow:0 -8px 30px rgba(0,0,0,.15);transform:translateY(105%);transition:transform .25s ease;max-height:80vh;overflow-y:auto}
+    box-shadow:0 -8px 30px rgba(0,0,0,.15);transform:translateY(110%);visibility:hidden;pointer-events:none;transition:transform .25s ease,visibility 0s linear .25s;max-height:85vh;overflow-y:auto}
+  header.top{-webkit-backdrop-filter:none;backdrop-filter:none;background:#fff}
   .filters::before{content:"";display:block;width:36px;height:4px;border-radius:99px;background:#d0d3d8;margin:0 auto 8px}
-  body.sheet-open .filters{transform:none}
+  body.sheet-open .filters{transform:none;visibility:visible;pointer-events:auto;transition:transform .25s ease,visibility 0s}
   body.sheet-open{overflow:hidden}
-  .sheet-head{display:flex;align-items:center;justify-content:space-between;padding:4px 0 8px;font-size:17px}
+  .sheet-head{display:flex;align-items:center;gap:12px;padding:4px 0 8px;font-size:17px}
+  .sheet-head strong{flex:1}
+  .xbtn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border:0;border-radius:99px;background:#f0f1f3;color:var(--fg);cursor:pointer}
   .fgroup{display:block;padding:12px 0;border-top:1px solid var(--bd)}
   .flabel{display:block;margin-bottom:10px}
   .chip{height:40px;line-height:38px;padding:0 16px;font-size:15px}
@@ -160,7 +164,7 @@ footer{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
         Filtros<span class="badge" id="fbadge" hidden>0</span></button>
     </div>
     <div class="filters" id="filters" role="dialog" aria-label="Filtros">
-      <div class="sheet-head"><strong>Filtros</strong><button type="button" class="link" id="fclear">Limpar</button></div>
+      <div class="sheet-head"><strong>Filtros</strong><button type="button" class="link" id="fclear">Limpar</button><button type="button" class="xbtn" id="fclose" aria-label="Fechar filtros"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
       <div class="fgroup"><span class="flabel">Área</span><div class="chips" id="areas" role="group" aria-label="Filtrar por área"></div></div>
       <div class="fgroup"><span class="flabel">Modelo</span><div class="chips" id="modelos" role="group" aria-label="Filtrar por modelo"></div></div>
       <div class="fgroup"><span class="flabel">Status</span><div class="chips" role="group" aria-label="Filtrar por status"><button class="chip" id="pend" type="button" aria-pressed="false">Só pendentes</button></div></div>
@@ -264,7 +268,11 @@ render();
   const body=document.body, btn=document.getElementById('fbtn'), scrim=document.getElementById('scrim'), badge=document.getElementById('fbadge');
   function open(){body.classList.add('sheet-open');scrim.hidden=false;btn.setAttribute('aria-expanded','true');}
   function close(){body.classList.remove('sheet-open');scrim.hidden=true;btn.setAttribute('aria-expanded','false');}
+  const sheet=document.getElementById('filters'), home=sheet.parentNode, mark=sheet.nextSibling, mq=window.matchMedia('(max-width:720px)');
+  function place(){ if(mq.matches){ if(sheet.parentNode!==body) body.appendChild(sheet); } else { close(); if(sheet.parentNode!==home) home.insertBefore(sheet,mark); } }
+  place(); (mq.addEventListener?mq.addEventListener('change',place):mq.addListener(place));
   btn.addEventListener('click',open); scrim.addEventListener('click',close);
+  document.getElementById('fclose').addEventListener('click',close);
   document.getElementById('fdone').addEventListener('click',close);
   document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
   document.getElementById('fclear').addEventListener('click',()=>{
